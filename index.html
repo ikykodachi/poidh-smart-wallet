@@ -4,35 +4,46 @@
 <meta property="og:title" content="One Address — poidh for smart wallets"><meta property="og:description" content="Paste a poidh draft, fund it from your smart wallet, winning NFT comes home to the same address. Built for poidh bounty #1608.">
 <meta property="og:image" content="https://ikykodachi.github.io/poidh-smart-wallet/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="og.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#070812;color:#eceaff;line-height:1.55}
-a{color:#22d3ee}.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
-nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}.logo{font-weight:800;letter-spacing:.02em;font-size:1.15rem}.logo span{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pill{border:1px solid #2e2a55;border-radius:999px;padding:.3rem .8rem;font-size:.82rem;color:#b9b4e6}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:3rem 0 2rem}
+*{box-sizing:border-box;border-radius:0!important;box-shadow:none!important}
+body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;color:#000;line-height:1.6}
+a{color:#000;text-underline-offset:3px}.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;border-bottom:2px solid #000}
+.logo{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:1rem}.logo span{background:#000;color:#fff;padding:.1rem .45rem}
+.pill{border:2px solid #000;padding:.3rem .8rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:4.5rem 0 3rem}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
-h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;margin:.4rem 0 1rem;letter-spacing:-.02em}
-h1 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#b9b4e6;font-size:1.08rem;max-width:34rem}
-.cta{display:inline-block;margin-top:1.4rem;background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff;padding:.8rem 1.5rem;border-radius:12px;font-weight:700;text-decoration:none}
-.art{background:radial-gradient(circle at 30% 20%,#2a1e5c,#0d0b24 70%);border:1px solid #2e2a55;border-radius:24px;padding:1.5rem}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+h1{font-family:Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.02;margin:.6rem 0 1.2rem;letter-spacing:-.03em;text-transform:uppercase}
+h1 em{font-style:normal;background:#000;color:#fff;padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{color:#000;font-size:1rem;max-width:32rem}
+.cta{display:inline-block;margin-top:1.6rem;background:#000;color:#fff;padding:.9rem 1.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:2px solid #000}
+.cta:hover{background:#fff;color:#000}
+.art{background:#fff;border:2px solid #000;padding:1rem}
+.art canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.art figcaption{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;border-top:2px solid #000;padding-top:.6rem;margin-top:.6rem;display:flex;justify-content:space-between}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:3rem 0;border:2px solid #000}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
-.step,.card{background:#100e24;border:1px solid #26224d;border-radius:18px;padding:1.4rem}
-.num{font-size:.85rem;font-weight:800;letter-spacing:.18em;color:#22d3ee}
-.step h3,.card h2{margin:.5rem 0}.step p,.muted{color:#b9b4e6}
+.step{padding:1.6rem;background:#fff}.step+.step{border-left:2px solid #000}
+@media(max-width:760px){.step+.step{border-left:0;border-top:2px solid #000}}
+.card{background:#fff;border:2px solid #000;padding:1.8rem;margin:1.5rem 0}
+.num{font-size:.8rem;font-weight:700;letter-spacing:.22em}
+.step h3,.card h2{font-family:Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:.6rem 0}
+.step p,.muted{color:#222}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
-label{display:block;font-size:.88rem;color:#b9b4e6;margin-top:.7rem}
-input,textarea,select{width:100%;margin:.3rem 0;padding:.65rem .8rem;border-radius:10px;border:1px solid #322d63;background:#0a0820;color:#eceaff;font:inherit}
-button{background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff;border:0;padding:.65rem 1.2rem;border-radius:10px;font-weight:700;cursor:pointer;margin:.5rem .3rem 0 0}
-button.ghost{background:transparent;border:1px solid #3b3670;color:#cfc9ff}
-pre{white-space:pre-wrap;word-break:break-all;background:#07061a;border:1px solid #211d47;padding:.8rem;border-radius:10px;font-size:.82rem;color:#a5f3fc;min-height:1.2rem}
-.warn{color:#fda4af}.ok{color:#6ee7b7}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:.55rem;border-bottom:1px solid #26224d;text-align:left}
-footer{padding:2.5rem 0;color:#8f89c4;font-size:.9rem}
+label{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.8rem}
+input,textarea,select{width:100%;margin:.3rem 0;padding:.7rem .8rem;border:2px solid #000;background:#fff;color:#000;font:inherit}
+input:focus,textarea:focus,select:focus{outline:3px solid #000;outline-offset:2px}
+button{background:#000;color:#fff;border:2px solid #000;padding:.7rem 1.3rem;font:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;margin:.6rem .3rem 0 0}
+button:hover{background:#fff;color:#000}
+button.ghost{background:#fff;color:#000}button.ghost:hover{background:#000;color:#fff}
+pre{white-space:pre-wrap;word-break:break-all;background:#fff;border:2px solid #000;padding:.9rem;font-size:.82rem;color:#000;min-height:1.2rem}
+.warn{color:#000;font-weight:700}.ok{color:#000}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:.65rem;border-bottom:1px solid #000;text-align:left}th{text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #000}
+code{background:#000;color:#fff;padding:0 .3em}
+footer{padding:2.5rem 0;border-top:2px solid #000;font-size:.85rem}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script></head><body>
 <div class="wrap">
-<nav><div class="logo">⬢ One <span>Address</span></div><div class="pill">Base · non-custodial · open source</div></nav>
+<nav><div class="logo">■□■ One <span>Address</span></div><div class="pill">Base · non-custodial · open source</div></nav>
 
 <header class="hero"><div>
 <div class="num">POIDH, WITHOUT THE EOA DETOUR</div>
@@ -40,12 +51,10 @@ footer{padding:2.5rem 0;color:#8f89c4;font-size:.9rem}
 <p class="sub">Paste a poidh draft, fund it from the wallet you actually use, pick the winner — and the winning NFT lands at that same address. No throwaway operator key, no custodian, no contract changes.</p>
 <a class="cta" href="#app">Start with a draft ↓</a>
 <p class="muted">Built for <a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608</a>. Your wallet signs everything; this page holds nothing.</p>
-</div><div class="art" aria-hidden="true">
-<svg viewBox="0 0 320 240" width="100%"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-<circle cx="110" cy="105" r="58" fill="none" stroke="url(#g)" stroke-width="14"/><rect x="155" y="96" width="105" height="18" rx="9" fill="url(#g)"/><rect x="225" y="114" width="16" height="34" rx="6" fill="#a78bfa"/><rect x="252" y="114" width="16" height="24" rx="6" fill="#22d3ee"/>
-<text x="110" y="112" text-anchor="middle" font-size="26" fill="#eceaff" font-family="monospace">0x…</text>
-<text x="160" y="205" text-anchor="middle" font-size="14" fill="#b9b4e6">one key · one address · one home</text></svg>
-</div></header>
+</div><figure class="art" aria-label="Rotating pixel globe: black squares are continents, dots are oceans">
+<canvas id="globe" width="560" height="560"></canvas>
+<figcaption><span>■ land</span><span>· ocean</span><span>one address</span></figcaption>
+</figure></header>
 
 <section class="steps">
 <div class="step"><div class="num">01 · IMPORT</div><h3>Paste the draft</h3><p>Drop in any poidh draft URL. Title, description, amount and type resolve in your browser — edit anything before funding.</p></div>
@@ -156,4 +165,36 @@ async function moveNft(){
  const tx=await n.transferFrom(account,dest,id);
  $("nftOut").textContent+=`\ntransferFrom tx: ${tx.hash}`; await tx.wait(); $("nftOut").textContent+="\nNFT home ✓";
 }
+</script><script>
+// Pixel globe: tiny dots = ocean, chunky squares = land. Coarse lat/lon land boxes.
+(function(){
+const cv=document.getElementById("globe"); if(!cv)return;
+const ctx=cv.getContext("2d"), W=cv.width, H=cv.height, cx=W/2, cy=H/2, R=W*0.46;
+// [lonMin,lonMax,latMin,latMax] rough continent boxes
+const LAND=[
+[-168,-140,55,72],[-140,-110,42,70],[-125,-95,28,50],[-105,-75,18,42],[-90,-60,25,50],[-80,-55,35,52],[-60,-45,46,60],[-95,-75,7,20],[-85,-77,7,16], // N America + C America
+[-80,-60,-5,10],[-75,-50,-20,0],[-72,-48,-35,-15],[-73,-55,-50,-30],[-70,-62,-55,-45], // S America
+[-17,35,36,60],[-10,30,43,62],[5,32,54,71],[28,60,45,68],[-25,-12,63,67], // Europe + Iceland
+[-17,10,5,32],[8,32,-5,32],[12,42,-18,12],[16,36,-35,-15],[40,51,-16,10],[-6,12,-2,15], // Africa + Madagascar approx
+[35,65,12,42],[45,80,25,50],[60,100,38,68],[85,140,42,72],[100,145,22,52],[72,90,8,32],[92,108,5,28],[108,122,-8,18],[112,142,-38,-12],[114,130,-32,-18],[130,150,-38,-25],[167,178,-47,-34],[35,48,12,30],[125,142,32,45],[138,146,35,45] // Asia, SE Asia, Australia, NZ, Japan
+];
+const land=(lon,lat)=>LAND.some(b=>lon>=b[0]&&lon<=b[1]&&lat>=b[2]&&lat<=b[3]);
+const D=Math.PI/180; let rot=0;
+function frame(){
+ ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H); ctx.fillStyle="#000";
+ for(let lat=-78;lat<=82;lat+=3.2){
+  const la=lat*D, step=3.2/Math.max(.28,Math.cos(la));
+  for(let lon=-180;lon<180;lon+=step){
+   const lo=(lon+rot)*D, z=Math.cos(la)*Math.cos(lo);
+   if(z<=0.02)continue;
+   const x=cx+R*Math.cos(la)*Math.sin(lo), y=cy-R*Math.sin(la);
+   if(land(lon,lat)){const s=2.2+6.5*z; ctx.fillRect(x-s/2,y-s/2,s,s);}
+   else{const s=.8+1.5*z; ctx.fillRect(x-s/2,y-s/2,s,s);}
+  }
+ }
+ rot=(rot+0.22)%360;
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(frame);
+}
+frame();
+})();
 </script></body></html>
