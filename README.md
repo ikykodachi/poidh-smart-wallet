@@ -51,3 +51,28 @@ is ethers v6 via CDN. Headless verification steps and results: see `PROOF.md`.
 No live mainnet lifecycle has been run yet (that spends real ETH on a test bounty).
 Verified headless against live Base + poidh APIs only — see PROOF.md. A real end-to-end run
 (create → claim → accept → NFT in smart wallet) is the remaining step before claiming full proof.
+
+## Base Sepolia testnet demo (demo contract — NOT poidh)
+poidh is not deployed on Base Sepolia (verified: PoidhV3/NFT addresses have 0 bytes of code
+there), so a testnet lifecycle needs a stand-in. `contracts/PoidhDemo.sol` is a minimal,
+clearly-labeled **demo** contract implementing the interface this frontend calls
+(`createSoloBounty`/`createOpenBounty`, `createClaim`, `acceptClaim`, `submitClaimForVote`,
+`resolveVote`, `bountyClaims`/`claims`, `pendingWithdrawals`/`withdraw`), including the
+`msg.sender == tx.origin` issuer check (`ContractsCannotCreateBounties`), 2.5% fee,
+pull-payment payout, and NFT mint to the issuer on accept. It is **not** the poidh
+protocol and must never hold real value. `demo.html` is the same flow pointed at Base
+Sepolia (84532); its `DEMO_CONTRACT` constant is a placeholder until deployed.
+
+Verified locally (2026-12-17): `forge test` 2/2 pass (solo lifecycle, open vote flow,
+contract-caller refusal with the exact error selector); `bash demo-proof.sh` runs the full
+create → claim → accept → NFT-to-issuer → withdraw lifecycle on a local anvil.
+
+Deploy to Base Sepolia once you have test ETH (faucet), then set `DEMO_CONTRACT` in
+`demo.html` to the deployed address:
+```bash
+forge create contracts/PoidhDemo.sol:PoidhDemo \
+  --rpc-url https://sepolia.base.org --private-key $TESTNET_PRIVATE_KEY --broadcast
+```
+Never use a mainnet key for this. Demo simplifications vs. real poidh: open-bounty vote
+resolves immediately by the issuer (no contributor-weighted period), NFT transfer is
+owner-only, no contribution/cancel flows.

@@ -58,3 +58,10 @@ Honest limits: 7702 delegation was simulated with anvil_setCode (delegate =
 NFT contract address; no real wallet delegation or signature), amounts/accounts
 are anvil defaults, and fork state diverges from mainnet after the fork block.
 A real mainnet lifecycle with a delegated wallet remains the stronger proof.
+
+## Base Sepolia testnet demo (live, 2026-12-17)
+Demo contract (NOT poidh protocol; poidh has no Base Sepolia deployment): 0xF8702F069F6138034f4BF8140E68A02161A8B7d7, NFT 0xB05Dd4C0F6a58d7A3d18eaBb40d6F877fb032671. Demo page: https://ikykodachi.github.io/poidh-smart-wallet/demo.html
+- Deploy tx 0x079937bb4f32b3be776abdce7922d8d404619117b9efb95033be42f8f5cf9517
+- createSoloBounty 0.001 test ETH tx 0x7be27a4b1fca3705fd84ad91898fa49489312976cfed802d99144f7a678e9cae (bounty 1)
+- createClaim tx 0x1290548e0703d5af7d70841944c01a1dc09fbb9a41d63319a70a4e88b1df3c1d (claim 1)
+- acceptClaim tx 0xd025b1a3e44d9d1c0c0f7cd1ea8c42a6a0744ac27415e9def0509fae4eb2a548; claims(1).accepted=true; NFT ownerOf(1)=issuer 0x83279Bc0C79a13c4D4f533557e000AD3AC5b4037
