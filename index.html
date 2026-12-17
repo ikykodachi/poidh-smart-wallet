@@ -1,41 +1,96 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>poidh for Smart Wallets — one address issues, NFT comes home</title>
-<meta name="description" content="Non-custodial smart-wallet frontend for poidh on Base. EIP-7702 accounts issue directly; Safe/ERC-4337 route via a batch funding your own 7702 address. No intermediary keys.">
-<meta property="og:title" content="poidh for Smart Wallets"><meta property="og:description" content="Paste a poidh draft, fund it from your smart wallet, winning NFT comes home. Built for poidh bounty #1608.">
+<title>One Address — poidh for smart wallets</title>
+<meta name="description" content="One Address: non-custodial smart-wallet frontend for poidh on Base. EIP-7702 accounts issue directly; Safe/ERC-4337 route via a batch funding your own 7702 address. No intermediary keys.">
+<meta property="og:title" content="One Address — poidh for smart wallets"><meta property="og:description" content="Paste a poidh draft, fund it from your smart wallet, winning NFT comes home to the same address. Built for poidh bounty #1608.">
 <meta property="og:image" content="og.svg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="og.svg">
-<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;background:#0e0f13;color:#eee}section{background:#171922;border:1px solid #2a2d3a;border-radius:12px;padding:1rem;margin:1rem 0}input,textarea,select{width:100%;margin:.3rem 0;padding:.55rem;border-radius:8px;border:1px solid #333;background:#0e0f13;color:#eee;box-sizing:border-box}button{background:#ffd23f;color:#111;border:0;padding:.6rem 1rem;border-radius:8px;font-weight:700;cursor:pointer;margin:.2rem}pre{white-space:pre-wrap;word-break:break-all;background:#0a0b0e;padding:.7rem;border-radius:8px;font-size:.82rem}a{color:#ffd23f}.warn{color:#ffb3b3}.ok{color:#9fe8a9}</style>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#070812;color:#eceaff;line-height:1.55}
+a{color:#22d3ee}.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}.logo{font-weight:800;letter-spacing:.02em;font-size:1.15rem}.logo span{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{border:1px solid #2e2a55;border-radius:999px;padding:.3rem .8rem;font-size:.82rem;color:#b9b4e6}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:3rem 0 2rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;margin:.4rem 0 1rem;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9b4e6;font-size:1.08rem;max-width:34rem}
+.cta{display:inline-block;margin-top:1.4rem;background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff;padding:.8rem 1.5rem;border-radius:12px;font-weight:700;text-decoration:none}
+.art{background:radial-gradient(circle at 30% 20%,#2a1e5c,#0d0b24 70%);border:1px solid #2e2a55;border-radius:24px;padding:1.5rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step,.card{background:#100e24;border:1px solid #26224d;border-radius:18px;padding:1.4rem}
+.num{font-size:.85rem;font-weight:800;letter-spacing:.18em;color:#22d3ee}
+.step h3,.card h2{margin:.5rem 0}.step p,.muted{color:#b9b4e6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.88rem;color:#b9b4e6;margin-top:.7rem}
+input,textarea,select{width:100%;margin:.3rem 0;padding:.65rem .8rem;border-radius:10px;border:1px solid #322d63;background:#0a0820;color:#eceaff;font:inherit}
+button{background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff;border:0;padding:.65rem 1.2rem;border-radius:10px;font-weight:700;cursor:pointer;margin:.5rem .3rem 0 0}
+button.ghost{background:transparent;border:1px solid #3b3670;color:#cfc9ff}
+pre{white-space:pre-wrap;word-break:break-all;background:#07061a;border:1px solid #211d47;padding:.8rem;border-radius:10px;font-size:.82rem;color:#a5f3fc;min-height:1.2rem}
+.warn{color:#fda4af}.ok{color:#6ee7b7}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:.55rem;border-bottom:1px solid #26224d;text-align:left}
+footer{padding:2.5rem 0;color:#8f89c4;font-size:.9rem}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script></head><body>
-<h1>📸 poidh for Smart Wallets</h1>
-<p>One address issues, the NFT comes home — no intermediary keys. Built for <a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608</a> on Base. Non-custodial: your wallet signs everything.</p>
+<div class="wrap">
+<nav><div class="logo">⬢ One <span>Address</span></div><div class="pill">Base · non-custodial · open source</div></nav>
 
-<section><h2>1. Paste a poidh draft URL</h2>
+<header class="hero"><div>
+<div class="num">POIDH, WITHOUT THE EOA DETOUR</div>
+<h1>Your smart wallet issues. <em>The NFT comes home.</em></h1>
+<p class="sub">Paste a poidh draft, fund it from the wallet you actually use, pick the winner — and the winning NFT lands at that same address. No throwaway operator key, no custodian, no contract changes.</p>
+<a class="cta" href="#app">Start with a draft ↓</a>
+<p class="muted">Built for <a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608</a>. Your wallet signs everything; this page holds nothing.</p>
+</div><div class="art" aria-hidden="true">
+<svg viewBox="0 0 320 240" width="100%"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<circle cx="110" cy="105" r="58" fill="none" stroke="url(#g)" stroke-width="14"/><rect x="155" y="96" width="105" height="18" rx="9" fill="url(#g)"/><rect x="225" y="114" width="16" height="34" rx="6" fill="#a78bfa"/><rect x="252" y="114" width="16" height="24" rx="6" fill="#22d3ee"/>
+<text x="110" y="112" text-anchor="middle" font-size="26" fill="#eceaff" font-family="monospace">0x…</text>
+<text x="160" y="205" text-anchor="middle" font-size="14" fill="#b9b4e6">one key · one address · one home</text></svg>
+</div></header>
+
+<section class="steps">
+<div class="step"><div class="num">01 · IMPORT</div><h3>Paste the draft</h3><p>Drop in any poidh draft URL. Title, description, amount and type resolve in your browser — edit anything before funding.</p></div>
+<div class="step"><div class="num">02 · FUND</div><h3>Connect &amp; classify</h3><p>We read your account's bytecode first. 7702 smart accounts issue directly; contract wallets get an honest route, not a revert.</p></div>
+<div class="step"><div class="num">03 · AWARD</div><h3>Pick the winner</h3><p>Load claims from chain, accept or run the vote, and the winning NFT is delivered to your smart wallet.</p></div>
+</section>
+
+<section class="card"><h2>Which wallets work how?</h2>
+<p class="muted">poidh V3 only lets the transaction origin issue a bounty (<code>msg.sender == tx.origin</code>), so pure contract wallets revert on direct creation. One Address checks before you sign:</p>
+<table><tr><th>Account</th><th>Route</th><th>NFT home</th></tr>
+<tr><td>EIP-7702 smart account</td><td>Issues directly — same address, smart powers</td><td>Minted to you</td></tr>
+<tr><td>Plain EOA</td><td>Issues directly; upgradeable to 7702 in-wallet</td><td>Minted to you</td></tr>
+<tr><td>Safe / ERC-4337</td><td>Safe batch funds <b>your own</b> 7702 address, which issues</td><td>Transferred into your Safe</td></tr></table>
+<p class="muted">No new key is ever created for someone else to lose. That is the whole design.</p></section>
+
+<main id="app">
+<section class="card"><div class="num">01 · IMPORT</div><h2>Paste a poidh draft URL</h2>
 <input id="draft" placeholder="https://poidh.xyz/d/bafkrei..." value="https://poidh.xyz/d/bafkreibk5inddzrd6obxrrc4jlih3icpdsoperai7w3a2upak72fhjkgkm">
 <button onclick="loadDraft()">Load draft</button><pre id="draftOut"></pre>
-<label>Title<input id="title"></label><label>Description<textarea id="desc" rows="4"></textarea></label>
+<div class="grid"><div><label>Title<input id="title"></label>
 <label>Amount (ETH)<input id="amount" value="0.001"></label>
-<label>Type<select id="kind"><option value="solo">Solo</option><option value="open">Open</option></select></label></section>
+<label>Type<select id="kind"><option value="solo">Solo</option><option value="open">Open</option></select></label></div>
+<div><label>Description<textarea id="desc" rows="7"></textarea></label></div></div></section>
 
-<section><h2>2. Connect wallet</h2><button onclick="connect()">Connect</button><pre id="walletOut">Not connected.</pre>
+<section class="card"><div class="num">02 · FUND</div><h2>Connect wallet</h2><button onclick="connect()">Connect</button><pre id="walletOut">Not connected.</pre>
 <div id="safeRoute" style="display:none"><p class="warn">This is a contract wallet (Safe / ERC-4337). PoidhV3 requires <code>msg.sender == tx.origin</code>, so direct creation would revert (<code>ContractsCannotCreateBounties</code>). Instead: export a Safe Transaction Builder batch that funds <b>your own</b> EIP-7702 address — that address issues/manages, then the NFT moves into this wallet. No new key ever exists.</p>
 <label>Your EIP-7702 address<input id="addr7702" placeholder="0x..."></label>
-<button onclick="exportBatch()">Download Safe batch JSON</button></div></section>
+<button class="ghost" onclick="exportBatch()">Download Safe batch JSON</button></div>
+<h3 style="margin-top:1.4rem">Create &amp; fund bounty</h3><button onclick="createBounty()">Simulate + create</button><pre id="createOut"></pre></section>
 
-<section><h2>3. Create &amp; fund bounty</h2><button onclick="createBounty()">Simulate + create</button><pre id="createOut"></pre></section>
-
-<section><h2>4. Manage bounty</h2>
+<section class="card"><div class="num">03 · AWARD</div><h2>Manage bounty</h2>
 <label>On-chain bounty ID<input id="bountyId" type="number" placeholder="e.g. 622"></label>
 <button onclick="loadClaims()">Load claims on-chain</button><pre id="claimsOut"></pre>
 <label>Claim ID<input id="claimId" type="number"></label>
 <button onclick="manage('acceptClaim')">Accept claim (solo)</button>
-<button onclick="manage('submitClaimForVote')">Submit for vote (open)</button>
-<button onclick="manage('resolveVote')">Resolve vote</button><pre id="manageOut"></pre></section>
-
-<section><h2>5. NFT home</h2>
+<button class="ghost" onclick="manage('submitClaimForVote')">Submit for vote (open)</button>
+<button class="ghost" onclick="manage('resolveVote')">Resolve vote</button><pre id="manageOut"></pre>
+<h3 style="margin-top:1.4rem">NFT home</h3>
 <label>Claim NFT token ID<input id="nftId" type="number"></label>
 <label>Destination smart wallet<input id="nftDest" placeholder="0x..."></label>
 <button onclick="moveNft()">Check owner + transferFrom</button><pre id="nftOut"></pre></section>
+</main>
 
-<p><a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608</a> · <a href="https://docs.poidh.xyz">poidh docs</a> · AI-assisted, open source.</p>
+<footer><a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608</a> · <a href="https://docs.poidh.xyz">poidh docs</a> · <a href="https://github.com/ikykodachi/poidh-smart-wallet">GitHub</a> · AI-assisted, open source, non-custodial.</footer>
+</div>
 <script>
 const POIDH="0x5555Fa783936C260f77385b4E153B9725feF1719",NFT="0x27E117Cc9A8DA363442e7Bd0618939E3EEEACF6A",BASE="https://mainnet.base.org";
 const ABI=["function createSoloBounty(string,string) payable","function createOpenBounty(string,string) payable","function acceptClaim(uint256,uint256)","function submitClaimForVote(uint256,uint256)","function resolveVote(uint256)","function bountyClaims(uint256,uint256) view returns (uint256)","function claims(uint256) view returns (uint256,address,uint256,address,string,string,uint256,bool)"];
