@@ -25,3 +25,36 @@ Actually run at build time; no wallet signing, no spending, nothing submitted.
 ## Not yet done
 - No mainnet lifecycle (create → claim → accept → NFT delivery) — requires spending real ETH.
 - Not deployed publicly yet; not pushed to GitHub; no poidh claim submitted.
+
+## Fork lifecycle proof
+
+Run 2026-12-17 on a local anvil fork of Base (fork block 71527717, chain 8453,
+`anvil --fork-url https://base-rpc.publicnode.com`). Reproduce with
+`bash fork-proof.sh` (foundry + python3). **Fork-local only: no real funds,
+tx hashes below exist only on the fork, not Base mainnet.** This proves the
+contract interaction path our frontend uses; it is not a mainnet lifecycle.
+
+Setup: issuer = anvil account `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`
+with EIP-7702 designator set via `anvil_setCode`
+(`0xef010027e117cc9a8da363442e7bd0618939e3eeeacf6a`, verified via eth_getCode);
+claimant = anvil account `0x70997970C51812dc3A010C7d01b50e0d17dc79C8`.
+PoidhV3 `0x5555Fa783936C260f77385b4E153B9725feF1719`,
+NFT `0x27E117Cc9A8DA363442e7Bd0618939E3EEEACF6A`.
+
+| Step | Result |
+|---|---|
+| `createSoloBounty(string,string)` 0.001 ETH from 7702 issuer | ✅ tx `0xdda2917b9a5dd7ffedd81508b653b406ee58f3416a1ad489b72e4d09f52bbf83`, bountyId 624 |
+| `createClaim(uint256,string,string,string)` by claimant | ✅ tx `0x8a1269510560c529f371b372d44af97310c5e430ed70317af7bdb095e5c2519b`, claimId 5460 |
+| `acceptClaim(624,5460)` by 7702 issuer | ✅ tx `0x56ccb225185d851879708bde3621f5ddfd13f6078a2bca8605ed62153fc629cd`, status 0x1 |
+| Claim accepted flag | ✅ `claims(5460).accepted == true` |
+| NFT delivery | ✅ Transfer log PoidhV3 → issuer, tokenId 5460; `ownerOf(5460) == issuer` (the 7702 account); `balanceOf(issuer) == 1` |
+| Claimant payout (pull-payment) | ✅ `pendingWithdrawals(claimant) == 0.000975 ETH` (0.001 − 2.5% fee); `withdraw()` tx `0x0e29ec21b86abb6c3f3069f1a6498045aa707a2de8f0a81ae7ca1d08d271add4`, pending → 0 |
+| Contract-wallet refusal | ✅ minimal contract caller `0xe7e115f85e63baa033e4bea0819290fb55b5e307` calling createSoloBounty reverts `ContractsCannotCreateBounties` (`0x4b087ad8`) — confirms Safe/4337 cannot issue directly, hence our batch route |
+
+Caller contract source (bytecode embedded in fork-proof.sh):
+`contract Caller { function tryCreate(address p) external payable { IPoidh(p).createSoloBounty{value: msg.value}("contract attempt","should revert"); } }`
+
+Honest limits: 7702 delegation was simulated with anvil_setCode (delegate =
+NFT contract address; no real wallet delegation or signature), amounts/accounts
+are anvil defaults, and fork state diverges from mainnet after the fork block.
+A real mainnet lifecycle with a delegated wallet remains the stronger proof.
